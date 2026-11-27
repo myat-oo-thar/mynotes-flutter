@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "350816411256",
+    "project_id": "mot-mynotes-flutter",
+    "storage_bucket": "mot-mynotes-flutter.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:350816411256:android:b4ce1b4bd9cceb33e7578d",
+        "android_client_info": {
+          "package_name": "com.mot.mynotes"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB0ZGlP-Ki9KsvZKy-rWp96KBNHMjL1Mfw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
