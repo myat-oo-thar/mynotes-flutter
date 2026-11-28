@@ -1,6 +1,7 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:mynotes/views/login_view.dart';
 import 'firebase_options.dart';
 
 
@@ -13,7 +14,7 @@ void main() {
         
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const RegisterView(),
+      home: const LoginView(),
     ),
     );
 }
@@ -84,12 +85,26 @@ class _RegisterViewState extends State<RegisterView> {
                 
                 final email = _email.text;
                 final password = _password.text;
-                final userCredential =
+                try{
+                  final userCredential =
                    await FirebaseAuth.instance.createUserWithEmailAndPassword(
                   email : email,
                   password : password,
                   );
-                print(userCredential); 
+                  print(userCredential); 
+                }on FirebaseAuthException catch(e) {
+                  if(e.code=='weak-password'){
+                    print('Weak Password');
+                  }else if(e.code == 'email-already-in-use'){
+                    print('Email already in use');
+                  }else if(e.code == 'invalid-email'){
+                    print('Invalid email');
+                  }
+                  else{
+                    print(e.code);
+                  }
+                }
+                
                 
               },
               child: const Text('Register',
